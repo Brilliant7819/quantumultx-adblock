@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# 临时
+*.bak
+.tmp/
+
+# 开发/校验脚本（不进仓库）
+_*.py
+_*.js
+_out_*
+_list_out.txt
+
+# 聚合中间产物：只在同一次 CI 运行内供 build_merge.py / build_rewrite.py 读取，不落仓库
+dist/adblock-splash.conf
+dist/adblock-feed.conf
+dist/adblock-script.conf
+dist/unlock-merged.conf
+dist/splash-killer.list
+dist/feed-killer.js

@@ -1,0 +1,17 @@
+# ===== 自建广告清单片段（Brilliant7819/quantumultx-adblock）=====
+# 只为"不换整份配置、只加远程资源"的场景准备，直接粘到 [filter_remote] / [rewrite_remote] 段。
+# 系数：分流全是 QX 原生 host-suffix，opt-parser=false；重写文件已是 QX 语法，同样 opt-parser=false。
+# 分片清单在 dist/qx-filter-remote.txt（11 条 adblock-XX.list），这里只留聚合与手写补充。
+
+[filter_remote]
+# 11 个广告分流分片：整段复制 dist/qx-filter-remote.txt（每行都带 force-policy=reject）
+https://raw.githubusercontent.com/Brilliant7819/quantumultx-adblock/main/dist/local-extra.list, tag=自建-补充分流, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
+# 业务分流聚合：22 个上游规则集，行内自带策略，不要加 force-policy
+https://raw.githubusercontent.com/Brilliant7819/quantumultx-adblock/main/dist/rules-merged.list, tag=业务分流聚合, update-interval=28800, opt-parser=false, enabled=true
+
+[rewrite_remote]
+# 重写聚合：开屏 / 信息流 / 脚本 / 解锁 + 第三方去广告，规则与 hostname 同文件
+https://raw.githubusercontent.com/Brilliant7819/quantumultx-adblock/main/dist/rewrite-merged.conf, tag=重写聚合, update-interval=86400, opt-parser=false, enabled=true
+
+# 跨平台 Surge/Egern 模块（sooyaaabo 8 个）、Sub Store、BoxJs、TikTok 解锁需 opt-parser=true 单独引用，
+# 具体行见仓库根 quantumultx.conf 的 [rewrite_remote] 段，不要在这里拼。
