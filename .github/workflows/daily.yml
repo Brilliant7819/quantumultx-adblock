@@ -1,0 +1,65 @@
+name: 每日广告资源聚合
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # 每天 04:17 UTC = 北京 12:17（避开整点高峰，减少 GitHub cron 延迟）
+  workflow_dispatch:       # 也支持手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 自动检索上游源（GitHub 搜索 + 验证收录）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python discover_sources.py --token "$GH_TOKEN" --limit 15 || echo "自动检索失败（跳过，不影响生成）"
+
+      - name: 注入仓库地址并生成
+        env:
+          REPO_RAW: https://raw.githubusercontent.com/${{ github.repository }}/main/dist
+        run: |
+          python generator.py
+
+      - name: 聚合业务分流与重写（单条远程产物）
+        run: |
+          python build_merge.py
+          python build_rewrite.py
+
+      - name: 备份本日产物（artifact，不占仓库体积，保留 30 天）
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ github.run_id }}
+          path: dist/
+          retention-days: 30
+
+      - name: 提交变更（单提交重建，仓库历史不累积大文件）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dist/
+          if git diff --cached --quiet; then
+            echo "无变更，跳过提交"
+            exit 0
+          fi
+          # dist 产物每天全量重写（13MB 级），若追加提交会让历史无限膨胀。
+          # 这里把整棵树压缩成单个根提交后 force push：仓库恒定只有一份最新快照，
+          # 体积稳定在 5-6MB，不会随天数增长。
+          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
+          git checkout --orphan latest_build
+          git add -A
+          git commit -q -m "chore: 每日广告资源自动更新 $(date -u +%Y-%m-%d)"
+          git branch -D "$DEFAULT_BRANCH" || true
+          git branch -m "$DEFAULT_BRANCH"
+          git push -f origin "$DEFAULT_BRANCH"
