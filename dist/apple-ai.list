@@ -1,0 +1,27 @@
+# NAME: Apple-AI (AppleFlow 零 MitM 分流)
+# DESC: 中文 Siri 直连 + Apple Intelligence PCC 走 AppleAI（美区）策略组
+# 上游: https://github.com/Kianuni/AppleFlow（MIT License）
+# 由 build_appleflow.py 生成；必须排在 rules-merged.list / 广告分片之前引用
+
+HOST-SUFFIX,guzzoni.apple.com,direct
+HOST-SUFFIX,siri.apple.com,direct
+HOST,dejavu.apple.com,direct
+HOST,sequoia.apple.com,direct
+HOST-SUFFIX,smoot.apple.com,direct
+HOST,gspe1-ssl.ls.apple.com,AppleAI
+HOST,api-siri-prod.apple.com,AppleAI
+HOST-SUFFIX,smp-device-content.apple.com,AppleAI
+HOST-SUFFIX,issuer.apple.com,AppleAI
+HOST-SUFFIX,ropes.apple.com,AppleAI
+HOST,mask-api.icloud.com,AppleAI
+HOST,mask-api.fe2.apple-dns.net,AppleAI
+HOST,mask.icloud.com,AppleAI
+HOST,mask-h2.icloud.com,AppleAI
+HOST-SUFFIX,app.apple.com,AppleAI
+HOST-SUFFIX,apple-relay.apple.com,AppleAI
+HOST,apple-relay.mask.apple-dns.net,AppleAI
+HOST-SUFFIX,apple-relay.cloudflare.com,AppleAI
+HOST,apple-carry-relay.cloudflare.com,AppleAI
+HOST-SUFFIX,apple-relay.fastly-edge.com,AppleAI
+HOST-SUFFIX,apple-relay.akamaized.net,AppleAI
+HOST-SUFFIX,cp4.cloudflare.com,AppleAI

@@ -1,0 +1,20 @@
+# NAME: Local-Extra Reject (自建补充分流)
+# QX 原生分流，引用时 opt-parser=false、force-policy=reject
+# 从主配置 filter_local 迁出的补充广告/追踪域名
+
+# > 彩云天气 解锁SVIP.最高支持版本：6.7.2(旧版)禁用上传信息 - 来源: @苍井灰灰
+host, gather.colorfulclouds.net,reject
+
+# > 插画世界-P站画师创作约稿平台解锁Vip&去开屏广告
+host-suffix, adukwai.com, reject
+
+# > IUV-万能小组件主题壁纸解锁永久Vip
+host-suffix, pglstatp-toutiao.com, reject
+
+# > 新2048 广告（原始地址带 :8501 端口，QX 按域名匹配不区分端口）
+host-suffix, adsbidding.togothermany.cn, reject
+
+# 注意：szminorshort.weixin.qq.com / szextshort.weixin.qq.com 已从本文件永久移除。
+# 这两个不是 2048 的广告域，是微信 MM 长/短连接同步通道（腾讯自有），reject 掉就是
+# 收消息卡死、下拉很久才刷新出来。tools/even_chunks.py 已把 weixin.qq.com(.cn) 的
+# sync 主机族纳入保护域硬红线，后续任何上游广告表再写进来都会被拦掉。
